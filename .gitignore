@@ -1,0 +1,40 @@
+# Machine-local configuration and credentials
+.env*
+!/.env.example
+.npmrc
+credentials.json
+service-account*.json
+*.jks
+*.keystore
+*.p8
+*.p12
+*.pem
+*.key
+*.mobileprovision
+.DS_Store
+
+# Installed dependencies, tool caches and logs
+node_modules/
+.expo/
+.expo-shared/
+.npm-cache/
+.cache/
+.metro-cache/
+.metro-health-check*
+.eslintcache
+*.log
+coverage/
+supabase/.temp/
+supabase/.branches/
+
+# Expo generates the native projects from app.json
+/ios/
+/android/
+/build/
+/dist/
+/web-build/
+*.apk
+*.aab
+*.ipa
+*.xcarchive/
+*.dSYM/

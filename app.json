@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "Folio",
+    "slug": "ai-mobile-demo",
+    "version": "1.0.0",
+    "scheme": "folionotes",
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "userInterfaceStyle": "light",
+    "ios": {
+      "bundleIdentifier": "com.aimobiledemo.folio"
+    },
+    "android": {
+      "package": "com.aimobiledemo.folio"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store"
+    ]
+  }
+}
