@@ -34,7 +34,7 @@ export default function Dashboard() {
     <FlatList data={notebook.notes} keyExtractor={item => item.id}
       contentContainerStyle={[styles.content, local.list, { paddingHorizontal }]}
       contentInsetAdjustmentBehavior="never"
-      refreshing={notebook.phase === 'loading' && notebook.notes.length > 0}
+      refreshing={notebook.phase === 'refreshing'}
       onRefresh={notebook.refresh}
       ListHeaderComponent={<View style={local.header}>
         <View style={styles.row}>
@@ -59,7 +59,8 @@ export default function Dashboard() {
         </View>}
         <Text accessibilityRole="header" style={styles.subheading}>Recent notes</Text>
         {Boolean(notebook.error) && <View style={local.feedback}>
-          <Notice>{notebook.error}</Notice><Button tone="secondary" onPress={notebook.refresh}>Refresh notebook</Button>
+          <Notice>{notebook.error}</Notice>
+          <Button tone="secondary" onPress={notebook.retry} disabled={notebook.phase !== 'ready'}>Refresh notebook</Button>
         </View>}
       </View>}
       renderItem={({ item }) => <Pressable accessibilityRole="button"
@@ -79,7 +80,7 @@ export default function Dashboard() {
           <Text style={styles.copy}>Tap New note to write your first entry.</Text>
         </View>}
       ListFooterComponent={notebook.hasMore && <Button tone="secondary" onPress={notebook.more}
-        busy={notebook.phase === 'more'} disabled={notebook.phase === 'loading'}>
+        busy={notebook.phase === 'more'} disabled={notebook.phase !== 'ready'}>
         {notebook.phase === 'more' ? 'Loading more notes…' : 'Load more notes'}
       </Button>}
     />
