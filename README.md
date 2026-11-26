@@ -1,11 +1,30 @@
 # Folio
 
-Folio is a private notebook for iOS and Android. Write a note, reopen it after restarting the app, and edit it with the keyboard still on screen. Each account has its own notes and a display name that can include Georgian and other Unicode characters.
+Folio is a private notebook app for iOS and Android built with React Native, Expo, and Supabase. Capture an idea, reopen it from your recent notes, and revise it on your phone. Each account has its own notebook, with access enforced by PostgreSQL row-level security.
+
+Folio has not been published to the App Store or Google Play.
+
+## Screenshot gallery
+
+| Dashboard | New note |
+| --- | --- |
+| <img src="docs/assets/screenshots/dashboard.jpeg" width="280" alt="Ink Studio notebook with Meeting Notes, Daily Tasks, and Project Ideas"> | <img src="docs/assets/screenshots/new-note.jpeg" width="280" alt="Blank note form with a title field, optional body, and Save note button"> |
+| Find recent notes in the Ink Studio notebook. | Start with a title and add an optional body. |
+
+| Saved note | Edit note |
+| --- | --- |
+| <img src="docs/assets/screenshots/saved-note.jpeg" width="280" alt="Project Ideas in the reader with Edit note and Delete note actions"> | <img src="docs/assets/screenshots/edit-note.jpeg" width="280" alt="Project Ideas open in the editor with its saved title and body"> |
+| Read Project Ideas or choose to edit or delete it. | Revise the title or text of Project Ideas. |
+
+| Sign in | Sign up |
+| --- | --- |
+| <img src="docs/assets/screenshots/sign-in.jpeg" width="280" alt="Open your notebook form with empty email and password fields"> | <img src="docs/assets/screenshots/sign-up.jpeg" width="280" alt="Create your account form with a password length hint"> |
+| Sign in to open your private notebook. | Register a new notebook account with email and password. |
 
 ## Features
 
 - **Accounts.** Email and password registration, email confirmation, sign-in, and sign-out. Folio restores the session before opening protected screens. Session data is encrypted locally with AES-GCM, and Expo SecureStore holds the device encryption key.
-- **Notebook.** Create, read, edit, and delete plain-text notes. The dashboard lists the most recently edited notes first, refreshes when you return, and loads older entries in pages. Deletion requires confirmation.
+- **Notebook.** Create, read, edit, and delete plain-text notes. The dashboard lists the most recently edited notes first, refreshes in the background when you return, and loads older entries in pages. Pull down to refresh manually. Deletion requires confirmation.
 - **Reliable editing.** A failed save keeps the draft open for retry. Each draft has a stable ID, so retrying after a lost response can recover the saved note. Edits and deletes check the revision the user opened to protect newer changes.
 - **Profiles.** View the account email and save a display name. The dashboard uses the saved name and falls back to the account email. If two devices create a profile at the same time, the app preserves the first saved name and lets the user on the second device review the conflict.
 - **Mobile interface.** Safe-area-aware screens, scalable text, screen-reader labels, inline feedback, and a keyboard-aware note editor. The Save action stays within reach on compact screens.
@@ -81,20 +100,3 @@ The project's full `npm audit` and `npm audit --omit=dev` runs both reported **t
 **Folio’s current exposure appears low.** Expo's fingerprinting tool matches project file paths at the default optimization level of 1. Folio's notes and profile screens do not pass user input to those matchers. The finding remains open because the affected package version is present in the dependency tree. [Fingerprint matcher configuration in the pinned package](https://unpkg.com/@expo/fingerprint@0.21.10/build/Options.js)
 
 **Maintenance decision.** Keep Expo SDK 58 and the current lockfile. The reported `npm audit fix --force` proposal would downgrade Expo to SDK 52. Recheck both audits when an SDK 58-compatible update changes this dependency chain, or reassess reachability if the project introduces new glob-processing code.
-
-## Portfolio description
-
-Folio is a React Native notebook that gives each user a private place to write on mobile. The project covers the complete flow from email confirmation to reopening a saved note on a real iPhone. A keyboard-aware editor keeps Save within reach, failed requests preserve the draft, and revision checks protect edits made on another device. An owner-scoped PostgreSQL schema and rollback-only access tests support the same privacy rules behind both notes and profiles.
-
-## Screenshots and demo
-
-Use a dedicated demo account with a fictional display name such as **Studio Demo**. Seed it with original sample notes such as *Saturday sketch walk* and *Ideas for a pocket notebook*. Crop or mask the account email in public captures, including the profile screen. Keep confirmation links, notifications, and credentials out of the recording.
-
-| Screenshot | What to capture |
-| --- | --- |
-| Dashboard cover | The notebook title, demo display name, and three short notes sorted by last edit |
-| Editor with keyboard open | A short draft with the caret in the body and the full Save button visible |
-| Saved note | The note title, readable body, last-edit date, and Edit action |
-| Profile | A fictional Unicode display name and the successful-save message, with the email obscured |
-
-**Suggested 45–60 second recording.** Start on the populated dashboard. Create *Saturday sketch walk*, add one sentence, and save with the keyboard open. Reopen the note, edit the sentence, and return to show it at the top of the list. Finish by saving a new demo display name and showing it on the dashboard. For a second short clip, switch between two prepared demo accounts with visibly different notebooks, cutting credential entry from the recording.
